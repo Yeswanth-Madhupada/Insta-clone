@@ -1,13 +1,142 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ═══════════════════════════════════════════════════
+   INSTAGRAM CLONE — GLOBAL THEME TOKENS
+   All colour/shadow variables live here.
+   Components just reference var(--...).
+════════════════════════════════════════════════════ */
+
+/* ─── Brand palette ─── */
+:root {
+  --ig-gradient: linear-gradient(45deg, #833ab4, #c13584, #e1306c, #fd1d1d, #f77737, #fcb045);
+  --ig-purple:  #833ab4;
+  --ig-pink:    #c13584;
+  --ig-red:     #e1306c;
+  --ig-orange:  #f77737;
+  --ig-yellow:  #fcb045;
+  --ig-blue:    #0095f6;
+  --fb-blue:    #385185;
+  --like-red:   #ed4956;
+
+  /* ─── Light mode (default) ─── */
+  --bg-page:      #fafafa;
+  --bg-surface:   #ffffff;
+  --bg-elevated:  #ffffff;
+  --bg-input:     #fafafa;
+  --bg-hover:     #f5f5f5;
+
+  --text-primary:   #262626;
+  --text-secondary: #8e8e8e;
+  --text-link:      #0095f6;
+
+  --border:     #dbdbdb;
+  --border-light: rgba(219,219,219,0.5);
+
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.08);
+  --shadow-card: 0 4px 24px rgba(131,58,180,0.08), 0 1px 6px rgba(0,0,0,0.06);
+
+  --input-focus-ring: 0 0 0 3px rgba(131,58,180,0.14);
+  --input-error-ring: 0 0 0 3px rgba(237,73,86,0.12);
+
+  --overlay: rgba(0,0,0,0.65);
+
+  /* ─── Shared geometry ─── */
+  --radius-xs:  4px;
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-full: 9999px;
+
+  --navbar-height: 60px;
+
+  /* ─── Fonts ─── */
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-logo: 'Dancing Script', 'Segoe Script', cursive;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* ─── Dark mode ─── */
+[data-theme="dark"] {
+  --bg-page:      #000000;
+  --bg-surface:   #1c1c1c;
+  --bg-elevated:  #262626;
+  --bg-input:     #2a2a2a;
+  --bg-hover:     #2a2a2a;
+
+  --text-primary:   #f5f5f5;
+  --text-secondary: #a8a8a8;
+
+  --border:       #363636;
+  --border-light: rgba(54,54,54,0.6);
+
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.4);
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.5);
+
+  --overlay: rgba(0,0,0,0.82);
+}
+
+/* ═══════════════════════════════════════════════════
+   GLOBAL RESET & BASE
+════════════════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+  border: none;
+  background: none;
+}
+
+input,
+textarea {
+  font-family: var(--font-body);
+}
+
+/* ─── Theme toggle button (shared by all pages) ─── */
+.theme-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  background: transparent;
+  border: 1.5px solid var(--border);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--ig-purple);
+  color: var(--ig-purple);
 }

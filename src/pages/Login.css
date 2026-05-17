@@ -1,0 +1,411 @@
+/* All CSS variables come from src/index.css */
+
+/* ─── Page shell — perfectly centred ─── */
+.auth-bg {
+  min-height: 100vh;
+  background: var(--bg-page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+}
+
+/* Theme toggle — top-right corner */
+.auth-theme-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+}
+
+/* ─── Two-column login wrapper ─── */
+.login-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  width: 100%;
+  max-width: 900px;
+}
+
+/* ─── Phone mockup ─── */
+.phone-mockup-panel {
+  display: none;
+  flex: 0 0 auto;
+}
+
+@media (min-width: 768px) {
+  .phone-mockup-panel { display: flex; }
+}
+
+.phone-mockup {
+  width: 220px;
+  height: 430px;
+  border: 9px solid #1a1a1a;
+  border-radius: 40px;
+  background: var(--bg-surface);
+  box-shadow:
+    0 0 0 2px #3a3a3a,
+    0 20px 50px rgba(0,0,0,0.3),
+    0 6px 18px rgba(131,58,180,0.18);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.phone-notch {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 68px; height: 18px;
+  background: #1a1a1a;
+  border-radius: 0 0 12px 12px;
+  z-index: 2;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-surface);
+  overflow: hidden;
+  padding-top: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Stories row inside mockup */
+.mock-stories {
+  display: flex;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mock-story {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(white, white) padding-box,
+    linear-gradient(45deg, var(--story-color, #833ab4), var(--ig-yellow)) border-box;
+  position: relative;
+}
+.mock-story::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e8e8e8, #d0d0d0);
+}
+
+/* Mock post */
+.mock-post { border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.mock-post-header { display: flex; align-items: center; gap: 6px; padding: 6px 8px; }
+
+.mock-avatar {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ig-purple), var(--ig-red));
+  flex-shrink: 0;
+}
+.mock-avatar.ma-orange {
+  background: linear-gradient(135deg, var(--ig-orange), var(--ig-yellow));
+}
+
+.mock-lines { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.mock-line   { height: 6px; border-radius: 3px; background: var(--border); }
+.ml-xshort  { width: 32%; }
+.ml-short   { width: 52%; }
+.ml-medium  { width: 68%; }
+
+.mock-image   { width: 100%; background: linear-gradient(135deg, #f0e8ff, #ffe8f0, #fff5e0); }
+.mi-tall      { height: 110px; }
+.mi-short     { height: 72px; }
+.mock-post-actions { padding: 6px 8px; }
+
+/* ─── Right panel ─── */
+.auth-right-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 350px;
+}
+
+/* ─── Cards ─── */
+.auth-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 40px 28px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.auth-card--secondary {
+  padding: 18px 40px;
+  font-size: 14px;
+  color: var(--text-primary);
+  gap: 0;
+  text-align: center;
+}
+
+/* ─── Logo ─── */
+.instagram-logo {
+  font-family: var(--font-logo);
+  font-size: 44px;
+  line-height: 1;
+  margin-bottom: 4px;
+  background: var(--ig-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  user-select: none;
+}
+
+/* ─── Form ─── */
+.auth-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ─── Floating label inputs ─── */
+.input-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.input-wrap input {
+  width: 100%;
+  height: 52px;
+  padding: 20px 14px 6px;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.input-wrap label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: var(--text-secondary);
+  pointer-events: none;
+  transition: top 0.18s ease, transform 0.18s ease, font-size 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 28px);
+}
+
+.input-wrap input:focus ~ label,
+.input-wrap input:not(:placeholder-shown) ~ label {
+  top: 10px;
+  transform: translateY(0);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ig-purple);
+}
+
+.input-wrap input:not(:focus):not(:placeholder-shown) ~ label {
+  color: var(--text-secondary);
+}
+
+.input-wrap input:focus {
+  border-color: var(--ig-purple);
+  box-shadow: var(--input-focus-ring);
+  background: var(--bg-surface);
+}
+
+.input-wrap.has-error input {
+  border-color: var(--like-red);
+  box-shadow: var(--input-error-ring);
+}
+
+.input-wrap.has-error input:focus ~ label,
+.input-wrap.has-error input:not(:placeholder-shown) ~ label {
+  color: var(--like-red);
+}
+
+.password-wrap input { padding-right: 60px; }
+
+.show-hide-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  background: none;
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.show-hide-btn:hover { color: var(--ig-purple); }
+
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--like-red);
+  margin-top: 5px;
+  padding-left: 2px;
+}
+.field-error::before { content: '⚠'; font-size: 10px; }
+
+/* ─── Buttons ─── */
+.btn-primary {
+  width: 100%;
+  height: 44px;
+  background: var(--ig-gradient);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(131,58,180,0.28);
+  transition: opacity 0.18s, transform 0.12s;
+  position: relative;
+  overflow: hidden;
+  margin-top: 2px;
+}
+.btn-primary:hover:not(:disabled)  { opacity: 0.88; }
+.btn-primary:active:not(:disabled) { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+
+.btn-facebook {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  background: none;
+  border: 1.5px solid rgba(56,81,133,0.3);
+  border-radius: var(--radius-sm);
+  color: var(--fb-blue);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn-facebook:hover {
+  background: rgba(56,81,133,0.06);
+  border-color: var(--fb-blue);
+}
+
+/* ─── Divider ─── */
+.divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 14px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ─── Links ─── */
+.forgot-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ig-purple);
+  text-decoration: none;
+}
+.forgot-link:hover { opacity: 0.75; }
+
+.ig-link {
+  font-weight: 700;
+  background: var(--ig-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Banners ─── */
+.lockout-banner {
+  width: 100%;
+  background: color-mix(in srgb, var(--like-red) 8%, var(--bg-surface));
+  border: 1.5px solid color-mix(in srgb, var(--like-red) 40%, transparent);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.lockout-msg   { font-size: 11px; font-weight: 700; color: #c0392b; text-transform: uppercase; letter-spacing: 0.05em; }
+.lockout-timer { font-size: 30px; font-weight: 800; background: var(--ig-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
+.lockout-sub   { font-size: 11px; color: var(--text-secondary); }
+
+.error-banner {
+  width: 100%;
+  font-size: 13px;
+  color: var(--like-red);
+  text-align: center;
+  background: color-mix(in srgb, var(--like-red) 6%, var(--bg-surface));
+  border: 1.5px solid color-mix(in srgb, var(--like-red) 25%, transparent);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+
+.success-banner {
+  width: 100%;
+  font-size: 13px;
+  color: #1a7f3c;
+  text-align: center;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+[data-theme="dark"] .success-banner {
+  background: rgba(26,127,60,0.15);
+  color: #4ade80;
+  border-color: rgba(74,222,128,0.35);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 480px) {
+  .auth-bg { padding: 12px; align-items: flex-start; padding-top: 48px; }
+
+  .auth-card {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    padding: 32px 8px 20px;
+  }
+
+  .auth-card--secondary {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    padding: 12px 8px;
+  }
+
+  .instagram-logo { font-size: 38px; }
+}

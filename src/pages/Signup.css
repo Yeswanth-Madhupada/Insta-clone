@@ -1,0 +1,87 @@
+/* Inherits all design tokens from index.css */
+@import './Login.css';
+
+/* ─── Signup page wrapper — centred, scrollable if content is tall ─── */
+.signup-bg {
+  align-items: flex-start;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+@media (min-height: 780px) {
+  .signup-bg { align-items: center; }
+}
+
+.signup-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 400px;   /* wider than login */
+}
+
+/* ─── Card tweaks ─── */
+.signup-card {
+  padding: 36px 40px 28px;
+  gap: 12px;
+}
+
+/* ─── Tagline ─── */
+.signup-tagline {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.45;
+  padding: 0 8px;
+}
+
+/* ─── Password strength bar ─── */
+.strength-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.strength-seg {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  transition: background 0.25s ease;
+}
+
+.strength-label {
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 42px;
+  text-align: right;
+  transition: color 0.25s ease;
+}
+
+/* ─── Terms text ─── */
+.terms-text {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.6;
+  padding: 0 4px;
+}
+.terms-text a {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+.terms-text a:hover { color: var(--ig-purple); }
+
+/* ─── Responsive ─── */
+@media (max-width: 480px) {
+  .signup-wrapper { padding: 0; }
+  .signup-card {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    padding: 28px 8px 20px;
+  }
+}
