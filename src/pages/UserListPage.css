@@ -1,0 +1,202 @@
+.ulp-page {
+  background: var(--bg-page);
+  min-height: 100vh;
+}
+
+.ulp-main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(var(--navbar-height) + 32px) 16px 80px;
+}
+
+.ulp-container {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* Back + title */
+.ulp-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ulp-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+.ulp-back:hover { background: var(--bg-hover); }
+
+.ulp-username {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Tabs */
+.ulp-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+
+.ulp-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.ulp-tab:hover { color: var(--text-primary); background: var(--bg-hover); }
+.ulp-tab.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--text-primary);
+}
+
+.ulp-tab-count {
+  background: var(--bg-elevated);
+  border-radius: 20px;
+  padding: 1px 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.ulp-tab.active .ulp-tab-count {
+  background: color-mix(in srgb, var(--ig-purple) 12%, transparent);
+  color: var(--ig-purple);
+}
+
+/* Search */
+.ulp-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.ulp-search {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+.ulp-search::placeholder { color: var(--text-secondary); }
+
+.ulp-search-clear {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+}
+.ulp-search-clear:hover { color: var(--text-primary); }
+
+/* List */
+.ulp-list {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 300px);
+  overflow-y: auto;
+}
+
+.ulp-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  gap: 12px;
+  transition: background 0.12s;
+}
+.ulp-item:hover { background: var(--bg-hover); }
+
+.ulp-user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.ulp-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ulp-uname {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ulp-fname {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ulp-follow-btn {
+  flex-shrink: 0;
+  padding: 7px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  background: var(--ig-blue);
+  color: #fff;
+  transition: opacity 0.15s, background 0.15s;
+}
+.ulp-follow-btn:hover { opacity: 0.85; }
+.ulp-follow-btn.following {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.ulp-empty {
+  padding: 48px 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 767px) {
+  .ulp-main { padding: calc(var(--navbar-height) + 16px) 0 80px; }
+  .ulp-container { border-radius: 0; border-left: none; border-right: none; }
+}

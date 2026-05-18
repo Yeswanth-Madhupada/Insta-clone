@@ -201,6 +201,45 @@
 }
 .sidebar-trend:hover .sidebar-trend-tag { color: var(--ig-purple); }
 
+.sidebar-trend-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  transition: background 0.15s;
+}
+.sidebar-trend-btn:hover { background: var(--bg-hover); }
+.sidebar-trend-btn.active { background: color-mix(in srgb, var(--ig-purple) 12%, transparent); }
+.sidebar-trend-btn.active .sidebar-trend-tag { color: var(--ig-purple); }
+
+/* Feed tag filter banner */
+.feed-tag-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: color-mix(in srgb, var(--ig-purple) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ig-purple) 30%, transparent);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.feed-tag-clear {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: var(--ig-purple);
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0;
+}
+.feed-tag-clear:hover { opacity: 0.75; }
+
 .sidebar-trend-tag {
   font-size: 13px;
   font-weight: 600;

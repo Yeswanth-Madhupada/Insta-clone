@@ -70,9 +70,8 @@
   transition: opacity 0.15s;
 }
 
-.follow-inline-btn:hover {
-  opacity: 0.75;
-}
+.follow-inline-btn:hover { opacity: 0.75; }
+.follow-inline-btn.following { color: var(--text-secondary); }
 
 /* ─── 3-dot menu ─── */
 .post-menu-wrap {
@@ -184,7 +183,6 @@
 .post-actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   padding: 8px 14px 4px;
 }
 

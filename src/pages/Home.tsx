@@ -2,24 +2,18 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import PostCard from '../components/PostCard';
-import { feedPosts as initialPosts, suggestedUsers, trendingTags, currentUser, allUsers } from '../data/mockData';
+import { useApp } from '../context/AppContext';
+import { suggestedUsers, trendingTags, currentUser } from '../data/mockData';
 import './Home.css';
 
 export default function Home() {
-  const [posts, setPosts]       = useState(initialPosts.filter(p => p.user.id !== currentUser.id));
-  const [following, setFollowing] = useState<Set<string>>(
-    new Set(allUsers.filter(u => u.isFollowing).map(u => u.id))
-  );
+  const { posts, deletePost, isFollowingUser, toggleFollow } = useApp();
+  const [activeTag, setActiveTag] = useState<string | null>(null);
 
-  const handleDelete = (id: string) => setPosts(prev => prev.filter(p => p.id !== id));
-
-  const toggleFollow = (userId: string) => {
-    setFollowing(prev => {
-      const next = new Set(prev);
-      next.has(userId) ? next.delete(userId) : next.add(userId);
-      return next;
-    });
-  };
+  const feedPosts = posts.filter(p => p.user.id !== currentUser.id);
+  const visiblePosts = activeTag
+    ? feedPosts.filter(p => p.hashtags.some(h => h.toLowerCase() === activeTag.toLowerCase()))
+    : feedPosts;
 
   return (
     <div className="home-page">
@@ -28,14 +22,23 @@ export default function Home() {
       <main className="home-main">
         {/* ─── Center feed ─── */}
         <section className="home-feed">
-          {/* Posts */}
-          {posts.map(post => (
-            <PostCard key={post.id} post={post} onDelete={handleDelete} />
+          {activeTag && (
+            <div className="feed-tag-filter">
+              <span>Filtered by <strong>{activeTag}</strong></span>
+              <button onClick={() => setActiveTag(null)} className="feed-tag-clear">✕ Clear</button>
+            </div>
+          )}
+
+          {visiblePosts.map(post => (
+            <PostCard key={post.id} post={post} onDelete={deletePost} />
           ))}
 
-          {posts.length === 0 && (
+          {visiblePosts.length === 0 && (
             <div className="empty-feed">
-              <p>No posts yet. Follow some users to see their posts here.</p>
+              {activeTag
+                ? <p>No posts tagged <strong>{activeTag}</strong>.</p>
+                : <p>No posts yet. Follow some users to see their posts here.</p>
+              }
             </div>
           )}
         </section>
@@ -72,31 +75,38 @@ export default function Home() {
                   </div>
                 </Link>
                 <button
-                  className={`sidebar-follow-btn ${following.has(user.id) ? 'following' : ''}`}
+                  className={`sidebar-follow-btn ${isFollowingUser(user.id) ? 'following' : ''}`}
                   onClick={() => toggleFollow(user.id)}
                 >
-                  {following.has(user.id) ? 'Following' : 'Follow'}
+                  {isFollowingUser(user.id) ? 'Following' : 'Follow'}
                 </button>
               </div>
             ))}
           </div>
 
-          {/* Trending hashtags (US08) */}
+          {/* Trending hashtags */}
           <div className="sidebar-section">
             <div className="sidebar-section-header">
               <span className="sidebar-section-title">Trending</span>
+              {activeTag && (
+                <button className="sidebar-see-all" onClick={() => setActiveTag(null)}>Clear</button>
+              )}
             </div>
             {trendingTags.map(item => (
-              <div key={item.tag} className="sidebar-trend">
+              <button
+                key={item.tag}
+                className={`sidebar-trend sidebar-trend-btn ${activeTag === item.tag ? 'active' : ''}`}
+                onClick={() => setActiveTag(prev => prev === item.tag ? null : item.tag)}
+              >
                 <div>
                   <p className="sidebar-trend-tag">{item.tag}</p>
                   <p className="sidebar-trend-count">{item.posts} posts</p>
                 </div>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" strokeWidth="2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
                   <polyline points="17 6 23 6 23 12"/>
                 </svg>
-              </div>
+              </button>
             ))}
           </div>
 

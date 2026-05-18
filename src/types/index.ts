@@ -17,6 +17,7 @@ export interface Post {
   id: string;
   user: User;
   imageUrl: string;
+  mediaType?: 'image' | 'video';
   caption: string;
   hashtags: string[];
   likedBy: string[];

@@ -185,10 +185,35 @@ export const suggestedUsers: User[] = allUsers.filter(u => !u.isFollowing);
 
 /* ─── Trending hashtags ─── */
 export const trendingTags = [
-  { tag: '#photography',   posts: '48.2M' },
-  { tag: '#travel',        posts: '32.1M' },
-  { tag: '#sunset',        posts: '27.9M' },
-  { tag: '#uxdesign',      posts: '15.4M' },
-  { tag: '#developer',     posts: '9.8M'  },
-  { tag: '#streetphoto',   posts: '7.3M'  },
+  { tag: '#photography',       posts: '48.2M' },
+  { tag: '#travel',            posts: '32.1M' },
+  { tag: '#sunset',            posts: '27.9M' },
+  { tag: '#uxdesign',          posts: '15.4M' },
+  { tag: '#streetphotography', posts: '9.8M'  },
+  { tag: '#coffee',            posts: '7.3M'  },
 ];
+
+/* ─── Initial mock comments per post ─── */
+export const postComments: Record<string, Array<{ id: string; username: string; avatar: string; text: string }>> = {
+  p1: [
+    { id: 'mc11', username: 'bob_shoots',    avatar: 'https://i.pravatar.cc/150?img=3',  text: 'Stunning golden hour! 🌅' },
+    { id: 'mc12', username: 'carol_designs', avatar: 'https://i.pravatar.cc/150?img=5',  text: 'This made my day ❤️' },
+  ],
+  p2: [
+    { id: 'mc21', username: 'alice_wonder',  avatar: 'https://i.pravatar.cc/150?img=1',  text: 'Love the street photography vibe!' },
+  ],
+  p3: [
+    { id: 'mc31', username: 'dave_travels',  avatar: 'https://i.pravatar.cc/150?img=7',  text: 'The color system looks incredible! 🎨' },
+    { id: 'mc32', username: 'bob_shoots',    avatar: 'https://i.pravatar.cc/150?img=3',  text: 'Attention to detail is everything 👌' },
+  ],
+  p4: [
+    { id: 'mc41', username: 'emma_creates',  avatar: 'https://i.pravatar.cc/150?img=9',  text: 'Santorini is on my bucket list!! 🏛️' },
+    { id: 'mc42', username: 'carol_designs', avatar: 'https://i.pravatar.cc/150?img=5',  text: 'Absolutely breathtaking ✨' },
+  ],
+  p5: [
+    { id: 'mc51', username: 'liam_fitness',  avatar: 'https://i.pravatar.cc/150?img=13', text: 'Nature is the best therapy 🌲' },
+  ],
+  p6: [
+    { id: 'mc61', username: 'alice_wonder',  avatar: 'https://i.pravatar.cc/150?img=1',  text: 'That workspace is goals ✨☕' },
+  ],
+};
